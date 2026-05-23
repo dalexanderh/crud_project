@@ -1,0 +1,42 @@
+{% extends 'tareas/base.html' %}
+
+{% block content %}
+
+<h2>{{ accion }} Tarea</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="form-group">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small style="color: red;">
+                    {{ field.errors }}
+                </small>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+
+    <div style="margin-top: 20px;">
+
+        <button type="submit" class="btn btn-success">
+            💾 Guardar
+        </button>
+
+        <a href="{% url 'lista_tareas' %}" class="btn btn-danger">
+            ❌ Cancelar
+        </a>
+
+    </div>
+
+</form>
+
+{% endblock %}
